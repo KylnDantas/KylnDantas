@@ -32,7 +32,13 @@
 <table align="center">
   <tr>
     <td><img src="images/btc.svg" width="24" height="24" alt="BTC"></td>
-    <td><pre>1KLD2ytAsT5uGpf2XE4bR1oTUaBDJ9cy6h</pre></td>
+    <td>
+
+```
+1KLD2ytAsT5uGpf2XE4bR1oTUaBDJ9cy6h
+```
+
+    </td>
   </tr>
 </table>
 
