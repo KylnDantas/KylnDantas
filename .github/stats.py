@@ -64,15 +64,17 @@ svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 294" font-famil
 def label(x, y, value, size=15, color="#d6deeb", anchor="start", weight=400):
     svg.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" font-weight="{weight}" fill="{color}">{escape(str(value))}</text>')
 
-for x, number, title in [(140, calendar["totalContributions"], "Contributions"),
-                         (400, current, "Current streak · days"), (660, longest, "Longest streak · days")]:
+summary = [(140, calendar["totalContributions"], "Contributions"),
+                         (400, current, "Current streak · days"), (660, longest, "Longest streak · days")]
+for x, number, title in summary:
     label(x, 47, f"{number:,}", 30, "#82aaff" if x != 400 else "#ffcb8b", "middle", 700)
     label(x, 75, title, 15, anchor="middle")
 label(400, 103, days[0]["date"] + "   —   " + days[-1]["date"], 12, "#91abc2", "middle")
-for i, (title, value) in enumerate([("Commits", c["totalCommitContributions"]),
+metrics = [("Commits", c["totalCommitContributions"]),
                                    ("Pull requests", c["totalPullRequestContributions"]),
                                    ("Issues opened", c["totalIssueContributions"]),
-                                   ("Stars received · all time", stars)]):
+                                   ("Stars received · all time", stars)]
+for i, (title, value) in enumerate(metrics):
     label(36, 158+i*35, title)
     label(330, 158+i*35, value, 17, "#82aaff", "end", 700)
 label(398, 156, "Most used languages", 17, "#82aaff", weight=700)
@@ -91,3 +93,28 @@ for i, (name, count) in enumerate(top):
 svg.append("</svg>")
 Path("images").mkdir(exist_ok=True)
 Path("images/stats.svg").write_text("\n".join(svg)+"\n", encoding="utf-8")
+
+# Single column for narrow profile and repository pages.
+height = 328 + 28 * len(top)
+svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 {height}" font-family="Verdana, sans-serif">',
+       f'<rect width="320" height="{height}" rx="12" fill="#011627"/>',
+       '<path d="M20 50H300M20 153H300" stroke="#24435c"/>']
+label(160, 31, days[0]["date"] + "  —  " + days[-1]["date"], 15, "#91abc2", "middle")
+rows = [(title, value) for _, value, title in summary] + metrics
+for i, (title, value) in enumerate(rows):
+    y = 77 + i*29 + (12 if i >= 3 else 0)
+    label(20, y, title, 16)
+    label(300, y, f"{value:,}", 18, "#ffcb8b" if i == 1 else "#82aaff", "end", 700)
+label(20, 299, "Most used languages", 17, "#82aaff", weight=700)
+x = 20
+for i, (name, count) in enumerate(top):
+    ratio = count / sum(languages.values())
+    color = colors.get(name, "#aaa")
+    svg.append(f'<rect x="{x:.2f}" y="311" width="{280*ratio:.2f}" height="8" fill="{color}"/>')
+    x += 280*ratio
+    y = 345 + i*28
+    svg.append(f'<circle cx="25" cy="{y-5}" r="5" fill="{color}"/>')
+    label(40, y, name, 16)
+    label(300, y, f"{ratio:.1%}", 16, anchor="end")
+svg.append("</svg>")
+Path("images/stats-mobile.svg").write_text("\n".join(svg)+"\n", encoding="utf-8")
