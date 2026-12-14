@@ -29,9 +29,14 @@
 
 ---
 
-<p align="center">
-  <img src="images/btc.svg" width="22" height="22" align="center" alt="BTC"> <code>1KLD2ytAsT5uGpf2XE4bR1oTUaBDJ9cy6h</code>
-</p>
+<table align="center">
+  <tr>
+    <td><img src="images/btc.svg" width="24" height="24" alt="BTC"></td>
+    <td><pre>1KLD2ytAsT5uGpf2XE4bR1oTUaBDJ9cy6h</pre></td>
+  </tr>
+</table>
+
+<br clear="both">
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=KylnDantas&amp;style=plastic&amp;label=Views" alt="Views">
