@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="220 0 480 165" width="480" height="165">
+  <title>William Dantas · Prophet 4 Profit</title>
+  <style>
+    .wave {animation: drift 7s linear infinite}
+    .mid {animation: drift 5s linear infinite reverse}
+    .front {animation: drift 3.8s linear infinite}
+    .cursor {animation: blink .85s steps(2) infinite}
+    #reveal {animation: type 2.1s steps(14) both}
+    @keyframes drift {to {transform: translateX(-920px)}}
+    @keyframes blink {50% {opacity: 0}}
+    @keyframes type {from {width:0} to {width:392px}}
+    @media (prefers-reduced-motion:reduce) { * {animation:none !important} }
+  </style>
+  <defs>
+    <path id="water" d="M0 0H1840V114q-230 42-460 0t-460 0t-460 0t-460 0Z"/>
+    <clipPath id="typing"><rect id="reveal" x="264" y="12" width="392" height="48"/></clipPath>
+  </defs>
+  <g fill="#4447e3">
+    <g transform="translate(0 24)" opacity=".32"><use class="wave" xlink:href="#water"/></g>
+    <g transform="translate(0 12)" opacity=".58"><use class="mid" xlink:href="#water"/></g>
+    <use class="front" xlink:href="#water"/>
+  </g>
+  <rect x="16" y="10" width="448" height="76" rx="9" fill="#000" opacity=".2"/>
+  <g fill="white" text-anchor="middle">
+    <text x="460" y="47" clip-path="url(#typing)" font-family="Courier New,monospace" font-size="30" font-weight="bold" letter-spacing="9">WILLIAM DANTAS</text>
+    <rect class="cursor" x="654" y="48" width="17" height="3"/>
+    <text x="460" y="76" font-family="Helvetica,Arial,sans-serif" font-style="italic" font-size="23">Prophet 4 Profit</text>
+  </g>
+</svg>
