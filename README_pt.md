@@ -4,7 +4,7 @@
 </picture>
 
 <p align="center">
-  <a href="README.md"><img src="images/us.png" height="13" alt=""> English</a> &nbsp; ? &nbsp; <a href="README_pt.md"><img src="images/br.png" height="13" alt=""> Português</a>
+  <a href="README.md"><img src="images/us.png" height="13" alt=""> English</a> &nbsp; &middot; &nbsp; <a href="README_pt.md"><img src="images/br.png" height="13" alt=""> Português</a>
 </p>
 
 ### :space_invader: &nbsp;Sobre mim
