@@ -7,7 +7,7 @@
 <text x="400" y="75" text-anchor="middle" font-size="15" font-weight="400" fill="#d6deeb">Current streak · days</text>
 <text x="660" y="47" text-anchor="middle" font-size="30" font-weight="700" fill="#82aaff">1</text>
 <text x="660" y="75" text-anchor="middle" font-size="15" font-weight="400" fill="#d6deeb">Longest streak · days</text>
-<text x="400" y="103" text-anchor="middle" font-size="12" font-weight="400" fill="#91abc2">2025-12-21   —   2026-12-20</text>
+<text x="400" y="103" text-anchor="middle" font-size="12" font-weight="400" fill="#91abc2">2025-12-21   —   2026-12-21</text>
 <text x="36" y="158" text-anchor="start" font-size="15" font-weight="400" fill="#d6deeb">Commits</text>
 <text x="330" y="158" text-anchor="end" font-size="17" font-weight="700" fill="#82aaff">14</text>
 <text x="36" y="193" text-anchor="start" font-size="15" font-weight="400" fill="#d6deeb">Pull requests</text>
